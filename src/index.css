@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-qp-teal: #0F4C5C;
+  --color-qp-teal-dark: #0A3844;
+  --color-qp-teal-mid: #1C6E82;
+  --color-qp-teal-soft: #E5F0F2;
+  --color-qp-yellow: #F4D35E;
+  --color-qp-yellow-soft: #FDF6D8;
+  --color-qp-yellow-deep: #E5BE35;
+  --color-qp-canvas: #F7F9F8;
+  --color-qp-surface: #FFFFFF;
+  --color-qp-border: #E2EAE8;
+  --color-qp-ink: #13262A;
+  --color-qp-muted: #526A6F;
+  --color-qp-veg: #15803D;
+  --color-qp-nonveg: #7C2D53;
+
+  --font-display: "Nunito", "Plus Jakarta Sans", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-qp-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-qp-teal);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes qp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes qp-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-qp-fade-up {
+  animation: qp-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-qp-scale-in {
+  animation: qp-scale-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-qp-fade-up,
+  .animate-qp-scale-in {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
